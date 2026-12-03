@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070913" />
+  <title>KidzGPT — AI-Powered Interactive Learning Technology</title>
+  <meta name="description" content="KidzGPT is an AI-powered, curriculum-aware interactive learning platform for Classes 1 through 12 across Indian and international education systems. Currently in active pre-release development." />
+  <meta property="og:title" content="KidzGPT — AI-Powered Interactive Learning Technology" />
+  <meta property="og:description" content="Where every concept becomes interactive, visual, and deeply understood. Explore the KidzGPT platform vision, interactive previews, and institutional pilot roadmap." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="KidzGPT — AI-Powered Interactive Learning Technology" />
+  <meta name="twitter:description" content="Curriculum-aware AI tutoring, 3D learning models, virtual labs, and teacher smart boards for Classes 1–12. In active pre-release development." />
+
+  <link rel="icon" href="assets/kidzgpt-mark.png" type="image/png" />
+
+  <!-- Google Fonts: Plus Jakarta Sans, Instrument Serif, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Compiled Production Stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+  <script src="app.js" defer></script>
+</head>
+<body class="font-sans selection:bg-indigo-600 selection:text-white overflow-x-hidden transition-colors duration-300">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-indigo-600 focus:text-white focus:text-xs focus:font-semibold focus:shadow-lg">
+    Skip to content
+  </a>
+
+  <!-- ===================================================================== -->
+  <!-- 1. RETOUCHED ARCHITECTURAL GLASS NAVBAR                               -->
+  <!-- ===================================================================== -->
+  <header id="site-header" class="sticky top-0 z-40 w-full border-b border-slate-200/80 dark:border-slate-800/80 bg-[#FAFBFD]/85 dark:bg-[#070913]/85 backdrop-blur-xl transition-all duration-300">
+    <!-- Subtle top hairline accent -->
+    <div class="h-[2px] w-full bg-gradient-to-r from-indigo-500/70 via-cyan-400/70 to-violet-500/70"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Lockup -->
+      <a href="#platform" class="flex items-center gap-3 group focus:outline-none shrink-0" aria-label="KidzGPT home">
+        <img src="assets/kidzgpt-logo.png" alt="KidzGPT" class="h-7 sm:h-8 w-auto object-contain block dark:hidden transition-transform duration-200 group-hover:scale-[1.03]" />
+        <img src="assets/kidzgpt-logo-dark.png" alt="KidzGPT" class="h-7 sm:h-8 w-auto object-contain hidden dark:block transition-transform duration-200 group-hover:scale-[1.03]" />
+        <span class="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-medium tracking-wider uppercase border border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          Pre-Release
+        </span>
+      </a>
+
+      <!-- Centered Floating Pill Navigation -->
+      <nav class="hidden lg:flex items-center gap-1 p-1 rounded-full border border-slate-200/90 dark:border-slate-800/90 bg-white/80 dark:bg-[#0B0F1E]/85 shadow-sm" aria-label="Main navigation">
+        <a href="#platform" class="nav-pill-link px-3.5 py-1.5 rounded-full text-xs font-semibold text-indigo-700 dark:text-cyan-300 bg-indigo-600/10 dark:bg-cyan-500/15 transition-all">Platform</a>
+        <a href="#curricula" class="nav-pill-link px-3.5 py-1.5 rounded-full text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-cyan-300 transition-all">Curricula</a>
+        <a href="#learning-modes" class="nav-pill-link px-3.5 py-1.5 rounded-full text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-cyan-300 transition-all">Modalities</a>
+        <a href="#smart-board" class="nav-pill-link px-3.5 py-1.5 rounded-full text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-cyan-300 transition-all">Smart Board</a>
+        <a href="#architecture" class="nav-pill-link px-3.5 py-1.5 rounded-full text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-cyan-300 transition-all">Architecture</a>
+        <a href="#faq" class="nav-pill-link px-3.5 py-1.5 rounded-full text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-cyan-300 transition-all">FAQ</a>
+      </nav>
+
+      <!-- Right Action Controls -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <button id="theme-toggle" type="button" aria-label="Toggle Light and Dark Mode" aria-pressed="true" class="p-2 rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B0F1E] text-slate-700 dark:text-slate-300 hover:border-indigo-400 dark:hover:border-cyan-500/60 transition-colors">
+          <svg id="icon-sun" class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="icon-moon" class="hidden w-4 h-4 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button type="button" data-open-modal class="group hidden sm:inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full text-xs font-semibold text-white bg-gradient-to-r from-indigo-600 via-violet-600 to-cyan-600 hover:from-indigo-500 hover:via-violet-500 hover:to-cyan-500 transition-all shadow-md shadow-indigo-600/20">
+          <span>Request Pilot</span>
+          <svg class="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6"></path>
+          </svg>
+        </button>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-menu" class="lg:hidden p-2 rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B0F1E] text-slate-700 dark:text-slate-300">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#070913]/95 backdrop-blur-xl px-4 py-4 space-y-3">
+      <div class="grid grid-cols-2 gap-1.5 text-sm font-medium text-slate-700 dark:text-slate-300">
+        <a href="#platform" class="mobile-nav-link py-2.5 px-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800/70">Platform</a>
+        <a href="#curricula" class="mobile-nav-link py-2.5 px-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800/70">Curricula</a>
+        <a href="#learning-modes" class="mobile-nav-link py-2.5 px-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800/70">Modalities</a>
+        <a href="#smart-board" class="mobile-nav-link py-2.5 px-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800/70">Smart Board</a>
+        <a href="#architecture" class="mobile-nav-link py-2.5 px-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800/70">Architecture</a>
+        <a href="#safety" class="mobile-nav-link py-2.5 px-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800/70">Safety</a>
+        <a href="#roadmap" class="mobile-nav-link py-2.5 px-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800/70">Roadmap</a>
+        <a href="#faq" class="mobile-nav-link py-2.5 px-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800/70">FAQ</a>
+      </div>
+      <button type="button" data-open-modal class="w-full py-2.5 px-4 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-indigo-600 via-violet-600 to-cyan-600">
+        Request Institutional Pilot
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ===================================================================== -->
+    <!-- 2. HERO SECTION & 4-TAB INTERACTIVE WORKSPACE                         -->
+    <!-- ===================================================================== -->
+    <section id="platform" class="relative pt-14 pb-20 sm:pt-20 sm:pb-24 hero-mesh-light border-b border-slate-200 dark:border-slate-800/80 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <!-- Editorial Hero Copy -->
+        <div class="max-w-4xl mx-auto text-center">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/10 dark:bg-indigo-500/15 mb-6">
+            <span class="w-2 h-2 rounded-full bg-cyan-500"></span>
+            <span class="font-mono text-[11px] font-semibold tracking-wider uppercase text-indigo-700 dark:text-indigo-300">
+              AI-Powered Interactive Learning Ecosystem &middot; Class 1&ndash;12
+            </span>
+          </div>
+
+          <h1 class="text-4xl sm:text-6xl lg:text-[62px] font-bold tracking-tight text-slate-900 dark:text-white leading-[1.07] mb-6">
+            Where every concept becomes <span class="font-serif italic font-normal text-gradient-brand pr-1">interactive, visual,</span> and deeply understood.
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl mx-auto mb-8">
+            KidzGPT is being engineered to transform traditional memorization into active exploration through curriculum-aware AI tutoring, interactive animations, animated chapter stories, educational games, 3D models, virtual laboratories, and teacher smart boards across Indian and international education systems.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-12">
+            <button type="button" data-open-modal class="w-full sm:w-auto px-6 py-3.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-indigo-600 via-violet-600 to-cyan-600 hover:from-indigo-500 hover:via-violet-500 hover:to-cyan-500 transition-all shadow-lg shadow-indigo-600/25 flex items-center justify-center gap-2">
+              <span>Request Early Access Pilot</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6"></path>
+              </svg>
+            </button>
+            <a href="#hero-workspace" class="w-full sm:w-auto px-6 py-3.5 rounded-xl text-sm font-semibold text-slate-800 dark:text-slate-100 glass-panel border border-slate-300 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-cyan-400 transition-colors flex items-center justify-center">
+              Explore Interactive Preview
+            </a>
+          </div>
+        </div>
+
+        <!-- LIVE INTERACTIVE HERO WORKSPACE -->
+        <div id="hero-workspace" class="max-w-6xl mx-auto rounded-2xl p-[1px] bg-gradient-to-br from-indigo-500/45 via-cyan-500/35 to-violet-500/45 shadow-2xl shadow-indigo-950/20">
+          <div class="rounded-[15px] bg-white dark:bg-[#0B0F1E] overflow-hidden">
+            <!-- Workspace Top Bar -->
+            <div class="px-4 sm:px-6 py-3 lg:py-0 lg:h-[60px] border-b border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-[#070913]/90 flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div class="flex items-center gap-3 shrink-0">
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+                </div>
+                <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400 whitespace-nowrap">
+                  kidzgpt.platform / interactive-concept-preview
+                </span>
+              </div>
+
+              <!-- 4 Interactive Workspace Tabs -->
+              <div class="flex items-center gap-1.5 bg-slate-200/70 dark:bg-slate-900 p-1 rounded-xl overflow-x-auto" role="tablist" aria-label="Interactive learning previews">
+                <button type="button" role="tab" aria-selected="true" aria-controls="hero-panel-ecosystem" data-hero-tab="ecosystem" class="hero-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap bg-gradient-to-r from-indigo-600 via-violet-600 to-cyan-600 text-white shadow-sm">
+                  Ecosystem Map
+                </button>
+                <button type="button" role="tab" aria-selected="false" aria-controls="hero-panel-3d" data-hero-tab="3d" class="hero-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+                  3D Atomic Explorer
+                </button>
+                <button type="button" role="tab" aria-selected="false" aria-controls="hero-panel-grapher" data-hero-tab="grapher" class="hero-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+                  Smart Board Grapher
+                </button>
+                <button type="button" role="tab" aria-selected="false" aria-controls="hero-panel-tutor" data-hero-tab="tutor" class="hero-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+                  AI Tutor Engine
+                </button>
+              </div>
+            </div>
+
+            <!-- TAB 1: INTERACTIVE ECOSYSTEM IMAGE WITH CLICKABLE HOTSPOTS -->
+            <div id="hero-panel-ecosystem" role="tabpanel" class="hero-panel grid grid-cols-1 lg:grid-cols-12 lg:h-[520px] overflow-hidden">
+              <div class="lg:col-span-8 min-h-0 relative bg-gradient-to-b from-[#010715] to-[#050b1b] h-[280px] sm:h-[360px] lg:h-full flex items-center justify-center overflow-hidden group">
+                <div class="relative w-full max-h-full aspect-[1024/571] mx-auto">
+                  <img src="assets/ecosystem-devices.jpg" alt="KidzGPT multi-device interactive ecosystem showing 12-Step Chapter Journey, Interactive 3D Virtual Labs, 3D Plant Cell Structure, and Socratic AI Tutor" class="w-full h-full object-contain transition-transform duration-700 group-hover:scale-[1.015]" />
+
+                  <!-- 4 Precision Positioned Interactive Hotspots -->
+                  <button type="button" data-eco="journey" aria-label="Inspect 12-Step Chapter Journey" aria-pressed="true" style="left: 24%; top: 21%;" class="eco-hotspot absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-cyan-500/95 text-slate-950 font-mono text-[11px] font-bold border-2 border-white shadow-lg shadow-cyan-500/40 flex items-center justify-center transition-all hover:scale-110">
+                    <span class="hotspot-ping"></span>
+                    <span>01</span>
+                  </button>
+                  <button type="button" data-eco="labs" aria-label="Inspect Interactive 3D Virtual Labs" aria-pressed="false" style="left: 60%; top: 44%;" class="eco-hotspot absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-emerald-500/95 text-slate-950 font-mono text-[11px] font-bold border-2 border-white shadow-lg shadow-emerald-500/40 flex items-center justify-center transition-all hover:scale-110">
+                    <span class="hotspot-ping"></span>
+                    <span>02</span>
+                  </button>
+                  <button type="button" data-eco="cell3d" aria-label="Inspect 3D Plant Cell & Spatial Models" aria-pressed="false" style="left: 59%; top: 72%;" class="eco-hotspot absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-indigo-500/95 text-white font-mono text-[11px] font-bold border-2 border-white shadow-lg shadow-indigo-500/40 flex items-center justify-center transition-all hover:scale-110">
+                    <span class="hotspot-ping"></span>
+                    <span>03</span>
+                  </button>
+                  <button type="button" data-eco="tutor" aria-label="Inspect Socratic AI Tutor" aria-pressed="false" style="left: 87%; top: 20%;" class="eco-hotspot absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-amber-400/95 text-slate-950 font-mono text-[11px] font-bold border-2 border-white shadow-lg shadow-amber-400/40 flex items-center justify-center transition-all hover:scale-110">
+                    <span class="hotspot-ping"></span>
+                    <span>04</span>
+                  </button>
+                </div>
+
+                <div class="absolute top-3 left-4 flex flex-wrap items-center gap-2 pointer-events-none">
+                  <span class="px-2.5 py-1 rounded-md bg-slate-950/80 border border-cyan-500/35 font-mono text-[10px] text-cyan-300 backdrop-blur-md">
+                    CROSS-DEVICE PLATFORM PREVIEW
+                  </span>
+                </div>
+                <div class="absolute bottom-2.5 left-4 right-4 flex items-center justify-between text-[10px] font-mono text-slate-400 pointer-events-none">
+                  <span>Click nodes 01&ndash;04 to inspect each experience</span>
+                  <span class="hidden sm:inline text-cyan-300">TABLET &amp; MOBILE SYNC</span>
+                </div>
+              </div>
+
+              <!-- Right Hotspot Inspector Panel -->
+              <div class="lg:col-span-4 p-6 border-t lg:border-t-0 lg:border-l border-slate-200 dark:border-slate-800 flex flex-col justify-between bg-white dark:bg-[#0B0F1E] lg:h-full lg:overflow-y-auto">
+                <div>
+                  <p id="eco-eyebrow" class="font-mono text-[11px] font-semibold uppercase tracking-wider text-cyan-600 dark:text-cyan-400 mb-2">
+                    01 &middot; Structured Progression
+                  </p>
+                  <h2 id="eco-title" class="text-lg font-bold text-slate-900 dark:text-white mb-3">
+                    12-Step Chapter Journey
+                  </h2>
+                  <p id="eco-desc" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
+                    Every chapter guides learners step-by-step from introduction and animated stories through 3D exploration, virtual labs, quizzes, and AI doubt solving.
+                  </p>
+
+                  <!-- Quick Node Selector List -->
+                  <div class="grid grid-cols-2 gap-2 mb-6">
+                    <button type="button" data-eco="journey" class="eco-hotspot text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800 hover:border-cyan-500/60 text-[11px] font-medium text-slate-700 dark:text-slate-200 transition-colors">
+                      <span class="font-mono text-cyan-500 font-bold mr-1">01</span>12-Step Flow
+                    </button>
+                    <button type="button" data-eco="labs" class="eco-hotspot text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800 hover:border-emerald-500/60 text-[11px] font-medium text-slate-700 dark:text-slate-200 transition-colors">
+                      <span class="font-mono text-emerald-500 font-bold mr-1">02</span>3D Virtual Labs
+                    </button>
+                    <button type="button" data-eco="cell3d" class="eco-hotspot text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800 hover:border-indigo-500/60 text-[11px] font-medium text-slate-700 dark:text-slate-200 transition-colors">
+                      <span class="font-mono text-indigo-500 font-bold mr-1">03</span>3D Cell Models
+                    </button>
+                    <button type="button" data-eco="tutor" class="eco-hotspot text-left px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800 hover:border-amber-500/60 text-[11px] font-medium text-slate-700 dark:text-slate-200 transition-colors">
+                      <span class="font-mono text-amber-500 font-bold mr-1">04</span>AI Tutor
+                    </button>
+                  </div>
+
+                  <button id="eco-cta" type="button" class="w-full py-2.5 px-4 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-indigo-600 via-violet-600 to-cyan-600 hover:from-indigo-500 hover:via-violet-500 hover:to-cyan-500 transition-all shadow-md shadow-indigo-600/20">
+                    View 12-Step Journey
+                  </button>
+                </div>
+
+                <div class="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between font-mono text-[10px] text-slate-500 dark:text-slate-400">
+                  <span id="eco-meta">CLASS 1&ndash;12 &middot; GUIDED MASTERY</span>
+                  <span class="text-emerald-600 dark:text-emerald-400">ACTIVE HOTSPOT</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 2: INTERACTIVE 3D ATOMIC EXPLORER -->
+            <div id="hero-panel-3d" role="tabpanel" class="hero-panel hidden grid-cols-1 lg:grid-cols-12 lg:h-[520px] overflow-hidden">
+              <div class="lg:col-span-8 min-h-0 relative bg-[#060913] h-[300px] sm:h-[380px] lg:h-full cursor-grab active:cursor-grabbing select-none touch-none overflow-hidden">
+                <canvas id="canvas-3d-explorer" class="absolute inset-0 w-full h-full block" aria-label="Interactive 3D Carbon-12 Bohr orbital model"></canvas>
+                <div class="absolute top-4 left-4 flex flex-wrap items-center gap-2 pointer-events-none">
+                  <span class="px-2.5 py-1 rounded-md bg-slate-900/90 border border-cyan-500/40 font-mono text-[11px] text-cyan-300">
+                    CARBON-12 &middot; BOHR QUANTUM ORBITAL
+                  </span>
+                  <span class="px-2 py-1 rounded-md bg-indigo-950/90 border border-indigo-500/40 font-mono text-[10px] text-indigo-300">
+                    DRAG TO ROTATE 3D
+                  </span>
+                </div>
+                <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-[11px] font-mono text-slate-400 pointer-events-none">
+                  <span class="flex items-center gap-3">
+                    <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-indigo-500"></span>6p+</span>
+                    <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span>6n0</span>
+                    <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-cyan-400"></span>6e-</span>
+                  </span>
+                  <span id="readout-rotation">Yaw: 20&deg; &middot; Pitch: 22&deg;</span>
+                </div>
+              </div>
+
+              <div class="lg:col-span-4 min-h-0 p-5 sm:p-6 border-t lg:border-t-0 lg:border-l border-slate-200 dark:border-slate-800 flex flex-col justify-between bg-white dark:bg-[#0B0F1E] lg:h-full lg:overflow-y-auto">
+                <div>
+                  <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-cyan-600 dark:text-cyan-400 mb-1">
+                    Interactive 3D Learning Engine
+                  </p>
+                  <h2 class="text-base font-bold text-slate-900 dark:text-white mb-2">
+                    Live Inspector &amp; Layer Controls
+                  </h2>
+                  <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-5">
+                    Isolate subatomic structures, inspect orbital shells, and adjust simulation velocity directly in the browser.
+                  </p>
+
+                  <div class="space-y-2.5 mb-5">
+                    <label class="flex items-center justify-between p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 cursor-pointer hover:border-indigo-400 dark:hover:border-indigo-500/50 transition-colors">
+                      <span class="text-xs font-medium text-slate-700 dark:text-slate-200">Protons &amp; Neutrons (Nucleus)</span>
+                      <input id="toggle-nucleus" type="checkbox" checked class="w-4 h-4 accent-indigo-600 rounded" />
+                    </label>
+                    <label class="flex items-center justify-between p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 cursor-pointer hover:border-cyan-400 dark:hover:border-cyan-500/50 transition-colors">
+                      <span class="text-xs font-medium text-slate-700 dark:text-slate-200">Energy Shells (K, L)</span>
+                      <input id="toggle-shells" type="checkbox" checked class="w-4 h-4 accent-cyan-600 rounded" />
+                    </label>
+                    <label class="flex items-center justify-between p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 cursor-pointer hover:border-emerald-400 dark:hover:border-emerald-500/50 transition-colors">
+                      <span class="text-xs font-medium text-slate-700 dark:text-slate-200">Electrons &amp; Velocity Vectors</span>
+                      <input id="toggle-electrons" type="checkbox" checked class="w-4 h-4 accent-emerald-600 rounded" />
+                    </label>
+                  </div>
+
+                  <div>
+                    <div class="flex items-center justify-between text-xs mb-1.5">
+                      <label for="slider-speed" class="font-medium text-slate-700 dark:text-slate-300">Orbital Speed</label>
+                      <span id="speed-label" class="font-mono text-cyan-600 dark:text-cyan-400 font-semibold">1.0x</span>
+                    </div>
+                    <input id="slider-speed" type="range" min="0" max="2.5" step="0.1" value="1.0" class="w-full" />
+                  </div>
+                </div>
+
+                <div class="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between font-mono text-[10px] text-slate-500 dark:text-slate-400">
+                  <span>CHEMISTRY &middot; CLASS 9&ndash;10</span>
+                  <span class="text-emerald-600 dark:text-emerald-400">INTERACTIVE PREVIEW</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 3: TEACHER SMART BOARD LIVE GRAPHER -->
+            <div id="hero-panel-grapher" role="tabpanel" class="hero-panel hidden grid-cols-1 lg:grid-cols-12 lg:h-[520px] overflow-hidden">
+              <div class="lg:col-span-8 min-h-0 relative bg-slate-50 dark:bg-[#060913] h-[300px] sm:h-[380px] lg:h-full overflow-hidden">
+                <canvas id="canvas-grapher" class="absolute inset-0 w-full h-full block" aria-label="Interactive equation graph plotter"></canvas>
+                <div class="absolute top-4 left-4 px-3 py-1.5 rounded-lg bg-white/95 dark:bg-[#0B0F1E]/95 border border-blue-500/30 font-mono text-xs font-semibold text-blue-700 dark:text-sky-300 shadow-sm">
+                  <span id="graph-equation-display">y = 1.5 &middot; sin(1.0x) + 0.0</span>
+                </div>
+              </div>
+
+              <div class="lg:col-span-4 min-h-0 p-5 border-t lg:border-t-0 lg:border-l border-slate-200 dark:border-slate-800 flex flex-col justify-between bg-white dark:bg-[#0B0F1E] lg:h-full lg:overflow-y-auto">
+                <div>
+                  <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-blue-600 dark:text-sky-400 mb-1">
+                    Smart Board Live Grapher
+                  </p>
+                  <h2 class="text-base font-bold text-slate-900 dark:text-white mb-2.5">
+                    Real-Time Equation Plotting
+                  </h2>
+
+                  <div class="grid grid-cols-3 gap-1.5 mb-3.5">
+                    <button type="button" data-fn="sin" class="fn-select-btn py-1.5 px-2 rounded-lg text-[11px] font-mono font-semibold border border-blue-500 bg-blue-500/15 text-blue-700 dark:text-sky-300">
+                      sin(x)
+                    </button>
+                    <button type="button" data-fn="quad" class="fn-select-btn py-1.5 px-2 rounded-lg text-[11px] font-mono font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400">
+                      x&sup2;
+                    </button>
+                    <button type="button" data-fn="cubic" class="fn-select-btn py-1.5 px-2 rounded-lg text-[11px] font-mono font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400">
+                      0.5x&sup3;-2x
+                    </button>
+                  </div>
+
+                  <div class="flex items-center justify-between mb-3.5">
+                    <span class="text-xs font-medium text-slate-600 dark:text-slate-400">Curve Color</span>
+                    <div class="flex items-center gap-2">
+                      <button type="button" data-graph-color="#3B82F6" aria-label="Blue curve" class="graph-color-btn w-5 h-5 rounded-full bg-blue-500 ring-2 ring-offset-2 ring-blue-500 dark:ring-offset-[#0B0F1E]"></button>
+                      <button type="button" data-graph-color="#06B6D4" aria-label="Cyan curve" class="graph-color-btn w-5 h-5 rounded-full bg-cyan-500"></button>
+                      <button type="button" data-graph-color="#A855F7" aria-label="Purple curve" class="graph-color-btn w-5 h-5 rounded-full bg-purple-500"></button>
+                      <button type="button" data-graph-color="#F59E0B" aria-label="Amber curve" class="graph-color-btn w-5 h-5 rounded-full bg-amber-500"></button>
+                    </div>
+                  </div>
+
+                  <div class="space-y-3 mb-4">
+                    <div>
+                      <div class="flex justify-between text-xs mb-1">
+                        <label for="param-a" class="font-mono text-slate-700 dark:text-slate-300">Scale (a)</label>
+                        <span id="val-a" class="font-mono text-blue-600 dark:text-sky-400 font-semibold">1.5</span>
+                      </div>
+                      <input id="param-a" type="range" min="-3" max="3" step="0.1" value="1.5" class="w-full" />
+                    </div>
+                    <div id="param-b-wrap">
+                      <div class="flex justify-between text-xs mb-1">
+                        <label for="param-b" class="font-mono text-slate-700 dark:text-slate-300">Frequency (b)</label>
+                        <span id="val-b" class="font-mono text-blue-600 dark:text-sky-400 font-semibold">1.0</span>
+                      </div>
+                      <input id="param-b" type="range" min="0.2" max="3" step="0.1" value="1.0" class="w-full" />
+                    </div>
+                    <div>
+                      <div class="flex justify-between text-xs mb-1">
+                        <label for="param-c" class="font-mono text-slate-700 dark:text-slate-300">Offset (c)</label>
+                        <span id="val-c" class="font-mono text-blue-600 dark:text-sky-400 font-semibold">0.0</span>
+                      </div>
+                      <input id="param-c" type="range" min="-2.5" max="2.5" step="0.1" value="0.0" class="w-full" />
+                    </div>
+                  </div>
+
+                  <div class="p-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#070913] font-mono text-[11px] flex justify-between">
+                    <span class="text-slate-500 dark:text-slate-400">Y-Intercept:</span>
+                    <span id="readout-yint" class="text-emerald-600 dark:text-emerald-400 font-semibold">(0, 0.00)</span>
+                  </div>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between font-mono text-[10px] text-slate-500 dark:text-slate-400">
+                  <span>MATHEMATICS &middot; CLASS 9&ndash;12</span>
+                  <span>INTERACTIVE PLOT</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 4: CURRICULUM-GROUNDED AI TUTOR -->
+            <div id="hero-panel-tutor" role="tabpanel" class="hero-panel hidden grid-cols-1 lg:grid-cols-12 lg:h-[520px] overflow-hidden">
+              <div class="lg:col-span-8 min-h-0 p-6 sm:p-7 flex flex-col justify-between bg-white dark:bg-[#0B0F1E] lg:h-full lg:overflow-y-auto">
+                <div>
+                  <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-200 dark:border-slate-800">
+                    <span class="font-mono text-[11px] uppercase tracking-wider text-indigo-600 dark:text-indigo-400 font-semibold">
+                      Topic: How Light Refracts
+                    </span>
+                    <div class="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-900 p-1 rounded-lg">
+                      <button type="button" data-tutor-level="c4" aria-pressed="true" class="tutor-level-btn px-2.5 py-1 rounded-md text-[11px] font-mono font-semibold bg-indigo-600 text-white">
+                        Class 4 CBSE
+                      </button>
+                      <button type="button" data-tutor-level="c10" aria-pressed="false" class="tutor-level-btn px-2.5 py-1 rounded-md text-[11px] font-mono font-semibold text-slate-600 dark:text-slate-400">
+                        Class 10 IB
+                      </button>
+                      <button type="button" data-tutor-level="c12" aria-pressed="false" class="tutor-level-btn px-2.5 py-1 rounded-md text-[11px] font-mono font-semibold text-slate-600 dark:text-slate-400">
+                        Class 12 CBSE
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="p-4 sm:p-5 rounded-xl border border-indigo-500/25 bg-indigo-50/50 dark:bg-indigo-950/25 mb-5">
+                    <div class="flex items-center justify-between mb-2">
+                      <span id="tutor-badge" class="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-600/15 text-indigo-700 dark:text-indigo-300 font-semibold">
+                        Foundational Visual Explanation
+                      </span>
+                      <span class="font-mono text-[10px] text-emerald-600 dark:text-emerald-400">
+                        Curriculum Grounded
+                      </span>
+                    </div>
+                    <p id="tutor-explanation" class="text-sm text-slate-800 dark:text-slate-200 leading-relaxed mb-3"></p>
+                    <p id="tutor-cue" class="font-mono text-[11px] text-cyan-700 dark:text-cyan-400"></p>
+                  </div>
+
+                  <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-[#070913]">
+                    <p class="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+                      Interactive Concept Check
+                    </p>
+                    <p class="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white mb-3">
+                      When a light ray enters a denser glass block from air at an angle, which direction does it bend?
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      <button type="button" data-tutor-choice="correct" class="tutor-choice-btn text-left px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0B0F1E] text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-indigo-500 transition-colors">
+                        A. Toward the normal line
+                      </button>
+                      <button type="button" data-tutor-choice="wrong" class="tutor-choice-btn text-left px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0B0F1E] text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-indigo-500 transition-colors">
+                        B. Away from the normal line
+                      </button>
+                    </div>
+                    <p id="tutor-feedback" class="hidden mt-3 text-xs font-medium leading-relaxed" aria-live="polite"></p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="lg:col-span-4 min-h-0 p-6 border-t lg:border-t-0 lg:border-l border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-[#070913] flex flex-col justify-between lg:h-full lg:overflow-y-auto">
+                <div class="space-y-4">
+                  <div>
+                    <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-violet-600 dark:text-violet-400 mb-1">
+                      AI Intelligence Layer
+                    </p>
+                    <h2 class="text-base font-bold text-slate-900 dark:text-white mb-2">
+                      Real-Time Cognitive Adaptation
+                    </h2>
+                    <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                      Switch between Class 4 CBSE, Class 10 IB, and Class 12 CBSE to see how KidzGPT calibrates vocabulary, mathematical rigor, and visual scaffolding.
+                    </p>
+                  </div>
+                  <div class="space-y-2 text-xs">
+                    <div class="p-3 rounded-lg bg-white dark:bg-[#0B0F1E] border border-slate-200 dark:border-slate-800">
+                      <span class="font-mono text-[10px] text-slate-400 block">ACTIVE PEDAGOGY</span>
+                      <span class="font-semibold text-slate-800 dark:text-slate-200">Step-by-Step Socratic Guidance</span>
+                    </div>
+                    <div class="p-3 rounded-lg bg-white dark:bg-[#0B0F1E] border border-slate-200 dark:border-slate-800">
+                      <span class="font-mono text-[10px] text-slate-400 block">SAFETY FILTER</span>
+                      <span class="font-semibold text-emerald-600 dark:text-emerald-400">Age-Locked &amp; Verified Syllabus</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="mt-5 pt-3 border-t border-slate-200 dark:border-slate-800 font-mono text-[10px] text-slate-500 dark:text-slate-400">
+                  CONCEPT PREVIEW &middot; ZERO UNGUARDED WEB GENERATION
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. DUAL GLOBAL CURRICULUM PATHS & 5-GROUP CLASS ADAPTATION MATRIX     -->
+    <!-- ===================================================================== -->
+    <section id="curricula" class="py-20 lg:py-24 border-b border-slate-200 dark:border-slate-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-14 reveal">
+          <p class="font-mono text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-3">
+            01 / Global &amp; Regional Architecture
+          </p>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mb-4">
+            Two distinct curriculum paths. Five specialized class architectures.
+          </h2>
+          <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+            KidzGPT is structured around dedicated syllabus pathways, learning objectives, and assessment frameworks across Indian and international education systems&mdash;adapting every concept to the exact cognitive stage of the learner.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-12 reveal">
+          <div class="relative rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B0F1E] overflow-hidden shadow-sm h-full flex flex-col">
+            <div class="h-1.5 w-full bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500"></div>
+            <div class="p-7 sm:p-8 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="font-mono text-xs font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+                    Path A &middot; Indian Education System
+                  </span>
+                  <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-amber-500/10 border border-amber-500/25 text-amber-700 dark:text-amber-300 font-medium">
+                    Class 1&ndash;12
+                  </span>
+                </div>
+                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">
+                  Built for Indian School Curricula
+                </h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
+                  Structured chapter-by-chapter to deliver foundational clarity, visual science, mathematics, and board-level mastery across major Indian educational frameworks.
+                </p>
+              </div>
+              <div class="grid grid-cols-2 gap-3 text-xs font-semibold text-slate-800 dark:text-slate-200">
+                <div class="p-3 rounded-xl border border-amber-500/20 bg-amber-50/50 dark:bg-amber-950/20">CBSE Curriculum</div>
+                <div class="p-3 rounded-xl border border-amber-500/20 bg-amber-50/50 dark:bg-amber-950/20">ICSE / ISC Boards</div>
+                <div class="p-3 rounded-xl border border-amber-500/20 bg-amber-50/50 dark:bg-amber-950/20">State Education Boards</div>
+                <div class="p-3 rounded-xl border border-amber-500/20 bg-amber-50/50 dark:bg-amber-950/20">Foundation &amp; Olympiad Prep</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B0F1E] overflow-hidden shadow-sm h-full flex flex-col">
+            <div class="h-1.5 w-full bg-gradient-to-r from-blue-600 via-indigo-500 to-cyan-400"></div>
+            <div class="p-7 sm:p-8 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="font-mono text-xs font-semibold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">
+                    Path B &middot; International Systems
+                  </span>
+                  <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-cyan-500/10 border border-cyan-500/25 text-cyan-700 dark:text-cyan-300 font-medium">
+                    Mapped K&ndash;12
+                  </span>
+                </div>
+                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">
+                  Engineered for Global Frameworks
+                </h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
+                  Separately mapped international grade structures, inquiry-based learning objectives, and subject-specific assessment rubrics designed for global institutions.
+                </p>
+              </div>
+              <div class="grid grid-cols-2 gap-3 text-xs font-semibold text-slate-800 dark:text-slate-200">
+                <div class="p-3 rounded-xl border border-cyan-500/20 bg-cyan-50/50 dark:bg-cyan-950/20">Cambridge International</div>
+                <div class="p-3 rounded-xl border border-cyan-500/20 bg-cyan-50/50 dark:bg-cyan-950/20">International Baccalaureate (IB)</div>
+                <div class="p-3 rounded-xl border border-cyan-500/20 bg-cyan-50/50 dark:bg-cyan-950/20">Pearson Edexcel</div>
+                <div class="p-3 rounded-xl border border-cyan-500/20 bg-cyan-50/50 dark:bg-cyan-950/20">US &amp; Country-Specific</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive 5-Group Class Adaptation Matrix -->
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B0F1E] overflow-hidden shadow-sm reveal">
+          <div class="p-6 sm:p-8 border-b border-slate-200 dark:border-slate-800 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
+                Class-Based Learning Architecture
+              </p>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">
+                Dynamic Adaptation Matrix across Five Academic Bands
+              </h3>
+            </div>
+
+            <div class="flex flex-wrap gap-2" role="tablist" aria-label="Academic class bands">
+              <button type="button" role="tab" aria-selected="true" data-group="1" class="class-group-btn px-3.5 py-2 rounded-lg text-xs font-mono font-semibold transition-all bg-amber-500 text-white shadow-sm">
+                Group 1 (Class 1&ndash;2)
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-group="2" class="class-group-btn px-3.5 py-2 rounded-lg text-xs font-mono font-semibold transition-all border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400">
+                Group 2 (Class 3&ndash;5)
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-group="3" class="class-group-btn px-3.5 py-2 rounded-lg text-xs font-mono font-semibold transition-all border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400">
+                Group 3 (Class 6&ndash;8)
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-group="4" class="class-group-btn px-3.5 py-2 rounded-lg text-xs font-mono font-semibold transition-all border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400">
+                Group 4 (Class 9&ndash;10)
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-group="5" class="class-group-btn px-3.5 py-2 rounded-lg text-xs font-mono font-semibold transition-all border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400">
+                Group 5 (Class 11&ndash;12)
+              </button>
+            </div>
+          </div>
+
+          <div id="adapt-accent-bar" class="h-1 w-full bg-amber-500 transition-colors duration-300"></div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 dark:divide-slate-800">
+            <div class="p-6">
+              <p class="font-mono text-[10px] uppercase tracking-wider text-slate-400 mb-2">Language &amp; Vocabulary</p>
+              <p id="adapt-vocab" class="text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed"></p>
+            </div>
+            <div class="p-6">
+              <p class="font-mono text-[10px] uppercase tracking-wider text-slate-400 mb-2">Animation &amp; Story Style</p>
+              <p id="adapt-story" class="text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed"></p>
+            </div>
+            <div class="p-6">
+              <p class="font-mono text-[10px] uppercase tracking-wider text-slate-400 mb-2">3D &amp; Lab Complexity</p>
+              <p id="adapt-3d" class="text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed"></p>
+            </div>
+            <div class="p-6">
+              <p class="font-mono text-[10px] uppercase tracking-wider text-slate-400 mb-2">Game &amp; Quiz Rigor</p>
+              <p id="adapt-quiz" class="text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed"></p>
+            </div>
+            <div class="p-6 bg-slate-50/70 dark:bg-[#070913]/60">
+              <p class="font-mono text-[10px] uppercase tracking-wider text-indigo-600 dark:text-cyan-400 mb-2">Sample Topic Treatment</p>
+              <p id="adapt-sample" class="text-xs sm:text-sm font-medium text-slate-900 dark:text-white leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. SIX CORE LEARNING MODALITIES + INTERACTIVE VIRTUAL LAB SPOTLIGHT   -->
+    <!-- ===================================================================== -->
+    <section id="learning-modes" class="py-20 lg:py-24 border-b border-slate-200 dark:border-slate-800/80 bg-white dark:bg-[#090D1A]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-14 reveal">
+          <p class="font-mono text-xs font-semibold uppercase tracking-wider text-cyan-600 dark:text-cyan-400 mb-3">
+            02 / Six Core Learning Modalities
+          </p>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mb-4">
+            Interactive experiences engineered for conceptual mastery.
+          </h2>
+          <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+            Each modality is color-coded by instructional domain and selectively paired to the chapter's learning objectives.
+          </p>
+        </div>
+
+        <!-- 6-Card Bento Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12 reveal">
+          <div class="p-6 sm:p-7 rounded-2xl border border-amber-500/25 bg-[#FAFBFD] dark:bg-[#0B0F1E] flex flex-col justify-between h-full">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md bg-amber-500/15 text-amber-700 dark:text-amber-300">
+                  01 &middot; Interactive Animation
+                </span>
+                <svg class="w-5 h-5 text-amber-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="14" rx="2"></rect>
+                  <path d="M10 9l5 3-5 3V9z"></path>
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Clickable Visual Explanations</h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                Pause, replay, and interact directly with animated scientific processes, voice narration, subtitles, and embedded checks.
+              </p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white dark:bg-[#070913] border border-slate-200 dark:border-slate-800">
+              <div class="flex items-center justify-between gap-1 mb-2">
+                <button type="button" data-wc="evap" class="wc-btn flex-1 py-1 rounded text-[10px] font-mono font-semibold bg-amber-500 text-white">Evaporation</button>
+                <button type="button" data-wc="cond" class="wc-btn flex-1 py-1 rounded text-[10px] font-mono font-semibold text-slate-500 dark:text-slate-400">Condensation</button>
+                <button type="button" data-wc="prec" class="wc-btn flex-1 py-1 rounded text-[10px] font-mono font-semibold text-slate-500 dark:text-slate-400">Precipitation</button>
+              </div>
+              <p id="wc-desc" class="text-[11px] text-slate-600 dark:text-slate-300 leading-snug">
+                Solar heat converts surface water into rising vapor molecules.
+              </p>
+            </div>
+          </div>
+
+          <div class="p-6 sm:p-7 rounded-2xl border border-orange-500/25 bg-[#FAFBFD] dark:bg-[#0B0F1E] flex flex-col justify-between h-full">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md bg-orange-500/15 text-orange-700 dark:text-orange-300">
+                  02 &middot; Story Chapters
+                </span>
+                <svg class="w-5 h-5 text-orange-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Narrative Chapter Journeys</h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                Textbook chapters transformed into scene-based educational stories with characters, narration, and checkpoint quizzes.
+              </p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white dark:bg-[#070913] border border-slate-200 dark:border-slate-800 space-y-2">
+              <div class="flex items-center justify-between font-mono text-[10px] text-orange-600 dark:text-orange-400">
+                <span>SCENE 02 / 04</span>
+                <span>CHECKPOINT ACTIVE</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                <div class="w-1/2 h-full bg-gradient-to-r from-orange-500 to-amber-400 rounded-full"></div>
+              </div>
+              <p class="text-[11px] text-slate-600 dark:text-slate-400">Historical &amp; scientific scenes contextualize core concepts.</p>
+            </div>
+          </div>
+
+          <div class="p-6 sm:p-7 rounded-2xl border border-amber-500/25 bg-[#FAFBFD] dark:bg-[#0B0F1E] flex flex-col justify-between h-full">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md bg-amber-500/15 text-amber-700 dark:text-amber-300">
+                  03 &middot; Educational Games
+                </span>
+                <svg class="w-5 h-5 text-amber-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                  <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                  <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                  <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Concept-Driven Missions</h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                Subject-specific mathematics, science, language, and logic challenges with level progression and XP tied strictly to comprehension.
+              </p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white dark:bg-[#070913] border border-slate-200 dark:border-slate-800 flex items-center justify-between">
+              <div>
+                <span class="font-mono text-[10px] text-slate-400 block">LOGIC MISSION</span>
+                <span class="text-xs font-semibold text-slate-800 dark:text-slate-200">Fraction Balance &middot; Lvl 4</span>
+              </div>
+              <span class="font-mono text-xs font-bold text-amber-600 dark:text-amber-400">+120 XP</span>
+            </div>
+          </div>
+
+          <div class="p-6 sm:p-7 rounded-2xl border border-indigo-500/25 bg-[#FAFBFD] dark:bg-[#0B0F1E] flex flex-col justify-between h-full">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">
+                  04 &middot; Smart Assessments
+                </span>
+                <svg class="w-5 h-5 text-indigo-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <path d="M9 11l3 3L22 4"></path>
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Adaptive Diagnostic Quizzes</h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                Difficulty-calibrated tests with instant explanations, weak-topic identification, and targeted practice recommendations.
+              </p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white dark:bg-[#070913] border border-slate-200 dark:border-slate-800 space-y-2">
+              <div class="flex justify-between font-mono text-[10px]">
+                <span class="text-slate-500">DIAGNOSTIC RIGOR</span>
+                <span class="text-indigo-600 dark:text-indigo-400 font-semibold">ADAPTIVE TIER 3</span>
+              </div>
+              <div class="grid grid-cols-4 gap-1">
+                <div class="h-1.5 rounded bg-indigo-500"></div>
+                <div class="h-1.5 rounded bg-indigo-500"></div>
+                <div class="h-1.5 rounded bg-violet-500"></div>
+                <div class="h-1.5 rounded bg-slate-200 dark:bg-slate-800"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 sm:p-7 rounded-2xl border border-cyan-500/25 bg-[#FAFBFD] dark:bg-[#0B0F1E] flex flex-col justify-between h-full">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md bg-cyan-500/15 text-cyan-700 dark:text-cyan-300">
+                  05 &middot; Interactive 3D
+                </span>
+                <svg class="w-5 h-5 text-cyan-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                  <path d="M2 17l10 5 10-5"></path>
+                  <path d="M2 12l10 5 10-5"></path>
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Spatial &amp; Layer Exploration</h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                Full 360-degree rotation, zoom, and interactive labeling for complex scientific and mathematical structures.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-1 rounded-md bg-cyan-500/10 border border-cyan-500/25 font-mono text-[10px] text-cyan-700 dark:text-cyan-300">Anatomy</span>
+              <span class="px-2 py-1 rounded-md bg-cyan-500/10 border border-cyan-500/25 font-mono text-[10px] text-cyan-700 dark:text-cyan-300">Solar System</span>
+              <span class="px-2 py-1 rounded-md bg-cyan-500/10 border border-cyan-500/25 font-mono text-[10px] text-cyan-700 dark:text-cyan-300">Molecules</span>
+              <span class="px-2 py-1 rounded-md bg-cyan-500/10 border border-cyan-500/25 font-mono text-[10px] text-cyan-700 dark:text-cyan-300">Geometry</span>
+            </div>
+          </div>
+
+          <div class="p-6 sm:p-7 rounded-2xl border border-emerald-500/30 bg-[#FAFBFD] dark:bg-[#0B0F1E] flex flex-col justify-between h-full">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
+                  06 &middot; Virtual Laboratories
+                </span>
+                <svg class="w-5 h-5 text-emerald-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <path d="M9 3h6"></path>
+                  <path d="M10 3v6.5L4.5 18.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9.5V3"></path>
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Simulated Science Labs</h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                Adjust experiment parameters and record observations digitally. Simulated outcomes are clearly distinguished from physical labs.
+              </p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white dark:bg-[#070913] border border-slate-200 dark:border-slate-800 space-y-2">
+              <div class="flex items-center justify-between font-mono text-[10px]">
+                <label for="ph-slider" class="text-slate-500">SIMULATED pH METER</label>
+                <span id="ph-readout" class="font-bold text-emerald-600 dark:text-emerald-400">pH 7.0 &middot; Neutral</span>
+              </div>
+              <input id="ph-slider" type="range" min="1" max="14" step="0.5" value="7" class="w-full" />
+              <div class="flex items-center justify-between text-[10px] font-mono text-slate-400">
+                <span>Acidic (1)</span>
+                <span id="ph-indicator-dot" class="w-3 h-3 rounded-full bg-emerald-500 transition-colors"></span>
+                <span>Alkaline (14)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE VIRTUAL LAB VISUAL SPOTLIGHT -->
+        <div id="virtual-lab-spotlight" class="rounded-2xl border border-emerald-500/25 bg-[#FAFBFD] dark:bg-[#0B0F1E] overflow-hidden shadow-lg reveal">
+          <div class="grid grid-cols-1 lg:grid-cols-12 lg:h-[360px]">
+            <div class="lg:col-span-7 relative bg-[#070913] h-[250px] sm:h-[320px] lg:h-full overflow-hidden group">
+              <img src="assets/virtual-lab.jpg" alt="3D virtual laboratory render with Erlenmeyer flask and optical crystal prism splitting light beams" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.02]" />
+              <div class="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#070913]/45 pointer-events-none"></div>
+
+              <span class="absolute top-4 left-4 px-2.5 py-1 rounded-md bg-slate-950/85 border border-emerald-500/40 font-mono text-[10px] text-emerald-300 backdrop-blur-md pointer-events-none">
+                VIRTUAL LAB INSPECTOR &middot; CLICK POINTS
+              </span>
+
+              <!-- 3 Interactive Hotspots on Flask, Prism, Spectrum -->
+              <button type="button" data-lab-spot="flask" aria-label="Inspect Chemistry Flask" aria-pressed="false" style="left: 34%; top: 52%;" class="lab-hotspot absolute -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-emerald-400/95 text-slate-950 font-mono text-[11px] font-bold border-2 border-white shadow-lg flex items-center justify-center transition-all hover:scale-110">
+                <span class="hotspot-ping"></span>
+                <span>A</span>
+              </button>
+              <button type="button" data-lab-spot="prism" aria-label="Inspect Optical Prism" aria-pressed="true" style="left: 61%; top: 57%;" class="lab-hotspot absolute -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-cyan-400/95 text-slate-950 font-mono text-[11px] font-bold border-2 border-white shadow-lg flex items-center justify-center transition-all hover:scale-110">
+                <span class="hotspot-ping"></span>
+                <span>B</span>
+              </button>
+              <button type="button" data-lab-spot="spectrum" aria-label="Inspect Spectrum Rays" aria-pressed="false" style="left: 83%; top: 52%;" class="lab-hotspot absolute -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-amber-400/95 text-slate-950 font-mono text-[11px] font-bold border-2 border-white shadow-lg flex items-center justify-center transition-all hover:scale-110">
+                <span class="hotspot-ping"></span>
+                <span>C</span>
+              </button>
+            </div>
+
+            <div class="lg:col-span-5 p-7 sm:p-8 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-slate-200 dark:border-slate-800 lg:h-full lg:overflow-y-auto">
+              <div>
+                <p id="lab-spot-badge" class="font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-2">
+                  Ray Optics &middot; Refraction Lab
+                </p>
+                <h3 id="lab-spot-title" class="text-xl font-bold text-slate-900 dark:text-white mb-3">
+                  Crystal Prism &amp; Snell's Law
+                </h3>
+                <p id="lab-spot-desc" class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
+                  Inspect how refractive index (n) bends incident rays toward the normal and alters critical angle for total internal reflection.
+                </p>
+
+                <div class="flex flex-wrap gap-2 mb-5">
+                  <button type="button" data-lab-spot="flask" class="lab-hotspot px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-mono font-semibold text-slate-700 dark:text-slate-200 hover:border-emerald-500">
+                    A &middot; Flask Lab
+                  </button>
+                  <button type="button" data-lab-spot="prism" class="lab-hotspot px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-mono font-semibold text-slate-700 dark:text-slate-200 hover:border-cyan-500">
+                    B &middot; Optical Prism
+                  </button>
+                  <button type="button" data-lab-spot="spectrum" class="lab-hotspot px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-mono font-semibold text-slate-700 dark:text-slate-200 hover:border-amber-500">
+                    C &middot; Dispersion
+                  </button>
+                </div>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-white dark:bg-[#070913] border border-slate-200 dark:border-slate-800 font-mono text-[11px] text-emerald-700 dark:text-emerald-400">
+                <span id="lab-spot-readout">Observed Variable: Refractive Index n = 1.52</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. 12-STEP CHAPTER JOURNEY & CLOSED-LOOP LEARNING INTELLIGENCE        -->
+    <!-- ===================================================================== -->
+    <section id="chapter-journey" class="py-20 lg:py-24 border-b border-slate-200 dark:border-slate-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-14 reveal">
+          <p class="font-mono text-xs font-semibold uppercase tracking-wider text-violet-600 dark:text-violet-400 mb-3">
+            03 / Structured Learning Progression
+          </p>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mb-4">
+            A 12-step chapter journey backed by closed-loop intelligence.
+          </h2>
+          <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+            Every chapter follows a disciplined progression from introduction to mastery, adapting media formats to the exact requirements of each subject.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 mb-12 reveal">
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B0F1E]"><span class="font-mono text-[10px] text-indigo-500 font-semibold block mb-1">01</span><span class="text-sm font-semibold text-slate-900 dark:text-white">Chapter Introduction</span></div>
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B0F1E]"><span class="font-mono text-[10px] text-indigo-500 font-semibold block mb-1">02</span><span class="text-sm font-semibold text-slate-900 dark:text-white">Learning Objectives</span></div>
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B0F1E]"><span class="font-mono text-[10px] text-amber-500 font-semibold block mb-1">03</span><span class="text-sm font-semibold text-slate-900 dark:text-white">Animated Explanation</span></div>
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B0F1E]"><span class="font-mono text-[10px] text-amber-500 font-semibold block mb-1">04</span><span class="text-sm font-semibold text-slate-900 dark:text-white">Interactive Demo</span></div>
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B0F1E]"><span class="font-mono text-[10px] text-orange-500 font-semibold block mb-1">05</span><span class="text-sm font-semibold text-slate-900 dark:text-white">Story-Based Learning</span></div>
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B0F1E]"><span class="font-mono text-[10px] text-cyan-500 font-semibold block mb-1">06</span><span class="text-sm font-semibold text-slate-900 dark:text-white">3D Exploration</span></div>
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B0F1E]"><span class="font-mono text-[10px] text-emerald-500 font-semibold block mb-1">07</span><span class="text-sm font-semibold text-slate-900 dark:text-white">Virtual Experiments</span></div>
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B0F1E]"><span class="font-mono text-[10px] text-amber-500 font-semibold block mb-1">08</span><span class="text-sm font-semibold text-slate-900 dark:text-white">Educational Games</span></div>
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B0F1E]"><span class="font-mono text-[10px] text-violet-500 font-semibold block mb-1">09</span><span class="text-sm font-semibold text-slate-900 dark:text-white">Chapter-Wise Quizzes</span></div>
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B0F1E]"><span class="font-mono text-[10px] text-indigo-500 font-semibold block mb-1">10</span><span class="text-sm font-semibold text-slate-900 dark:text-white">AI Doubt Solving</span></div>
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B0F1E]"><span class="font-mono text-[10px] text-violet-500 font-semibold block mb-1">11</span><span class="text-sm font-semibold text-slate-900 dark:text-white">Revision &amp; Practice</span></div>
+          <div class="p-4 rounded-xl border border-emerald-500/35 bg-emerald-500/10"><span class="font-mono text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold block mb-1">12</span><span class="text-sm font-semibold text-slate-900 dark:text-white">Completion Report</span></div>
+        </div>
+
+        <div class="p-7 sm:p-8 rounded-2xl border border-indigo-500/25 bg-gradient-to-br from-indigo-50/70 via-white to-cyan-50/60 dark:from-[#0B0F1E] dark:via-[#0E1429] dark:to-[#09131C] reveal">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-7">
+            <div>
+              <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-1">
+                Student Learning Intelligence Loop
+              </p>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">
+                Continuous Weak-Topic Detection &amp; Remediation
+              </h3>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 max-w-md">
+              Tracks completion, time spent, quiz scores, and incorrect answers so every student receives tailored practice rather than identical static delivery.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
+            <div class="p-3.5 rounded-xl bg-white dark:bg-[#070913] border border-slate-200 dark:border-slate-800 text-center">
+              <div class="font-mono text-[10px] text-amber-500 font-bold mb-1">01</div>
+              <div class="text-xs font-bold text-slate-900 dark:text-white">Watch</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">Animation</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white dark:bg-[#070913] border border-slate-200 dark:border-slate-800 text-center">
+              <div class="font-mono text-[10px] text-cyan-500 font-bold mb-1">02</div>
+              <div class="text-xs font-bold text-slate-900 dark:text-white">Explore</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">3D / Lab</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white dark:bg-[#070913] border border-slate-200 dark:border-slate-800 text-center">
+              <div class="font-mono text-[10px] text-violet-500 font-bold mb-1">03</div>
+              <div class="text-xs font-bold text-slate-900 dark:text-white">Assess</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">Smart Quiz</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-indigo-600 text-white shadow-md shadow-indigo-600/25 text-center">
+              <div class="font-mono text-[10px] text-indigo-200 font-bold mb-1">04</div>
+              <div class="text-xs font-bold">Detect Gaps</div>
+              <div class="text-[11px] text-indigo-100 mt-0.5">AI Engine</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white dark:bg-[#070913] border border-slate-200 dark:border-slate-800 text-center">
+              <div class="font-mono text-[10px] text-indigo-500 font-bold mb-1">05</div>
+              <div class="text-xs font-bold text-slate-900 dark:text-white">Recommend</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">Tailored Aid</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white dark:bg-[#070913] border border-slate-200 dark:border-slate-800 text-center">
+              <div class="font-mono text-[10px] text-blue-500 font-bold mb-1">06</div>
+              <div class="text-xs font-bold text-slate-900 dark:text-white">Re-Attempt</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">Verify Skill</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-emerald-600 text-white shadow-md shadow-emerald-600/25 text-center col-span-2 sm:col-span-1">
+              <div class="font-mono text-[10px] text-emerald-200 font-bold mb-1">07</div>
+              <div class="text-xs font-bold">Update</div>
+              <div class="text-[11px] text-emerald-100 mt-0.5">Mastery Map</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. TEACHER INTEGRATION & INTERACTIVE SMART BOARD STUDIO               -->
+    <!-- ===================================================================== -->
+    <section id="smart-board" class="py-20 lg:py-24 border-b border-slate-800 bg-[#070913] text-white relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-5 reveal">
+            <p class="font-mono text-xs font-semibold uppercase tracking-wider text-sky-400 mb-3">
+              04 / Teacher Smart Board Studio
+            </p>
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-5">
+              Classroom intelligence designed for live teaching.
+            </h2>
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-7">
+              Draw directly on the interactive studio canvas, snap rough sketches into measurable geometry, or inspect the interactive classroom display view.
+            </p>
+
+            <div class="space-y-3.5 text-sm">
+              <div class="p-4 rounded-xl bg-[#0B0F1E] border border-slate-800">
+                <h3 class="font-semibold text-sky-300 mb-1">Classroom &amp; Syllabus Management</h3>
+                <p class="text-xs text-slate-400 leading-relaxed">Create classrooms, invite students, assign chapters, share materials, and monitor live progress.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-[#0B0F1E] border border-slate-800">
+                <h3 class="font-semibold text-indigo-300 mb-1">AI Teaching &amp; Diagram Assistance</h3>
+                <p class="text-xs text-slate-400 leading-relaxed">Generate scientific diagrams, interactive charts, and shared collaborative boards during live sessions.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 reveal">
+            <div class="rounded-2xl border border-blue-500/35 bg-[#0B0F1E] overflow-hidden shadow-2xl shadow-blue-950/40">
+              <!-- Toolbar -->
+              <div class="px-4 py-3 border-b border-slate-800 bg-[#080C18] flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-1 bg-slate-900 p-1 rounded-lg" role="tablist" aria-label="Smart board view mode">
+                  <button type="button" role="tab" aria-selected="true" data-sb-mode="hardware" class="sb-mode-btn px-3 py-1 rounded-md text-[11px] font-semibold bg-gradient-to-r from-blue-600 to-cyan-600 text-white shadow-sm">
+                    Workspace Preview
+                  </button>
+                  <button type="button" role="tab" aria-selected="false" data-sb-mode="canvas" class="sb-mode-btn px-3 py-1 rounded-md text-[11px] font-semibold text-slate-400 hover:text-white">
+                    Try Live Canvas
+                  </button>
+                </div>
+
+                <div id="sb-canvas-tools" class="hidden flex-wrap items-center gap-3">
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" data-ink="#6366F1" class="ink-btn w-4 h-4 rounded-full bg-indigo-500 ring-2 ring-offset-2 ring-indigo-400 ring-offset-[#080C18]" aria-label="Indigo Ink"></button>
+                    <button type="button" data-ink="#06B6D4" class="ink-btn w-4 h-4 rounded-full bg-cyan-500" aria-label="Cyan Ink"></button>
+                    <button type="button" data-ink="#F59E0B" class="ink-btn w-4 h-4 rounded-full bg-amber-500" aria-label="Amber Ink"></button>
+                    <button type="button" data-ink="#10B981" class="ink-btn w-4 h-4 rounded-full bg-emerald-500" aria-label="Emerald Ink"></button>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <button id="sb-btn-snap" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white transition-all">
+                      Auto-Snap
+                    </button>
+                    <button id="sb-btn-grid" type="button" aria-pressed="false" class="px-2.5 py-1 rounded-lg text-xs font-medium border border-slate-700 text-slate-300 hover:border-sky-400 transition-colors">
+                      Grid
+                    </button>
+                    <button id="sb-btn-clear" type="button" class="px-2.5 py-1 rounded-lg text-xs font-medium border border-slate-700 text-slate-400 hover:text-white transition-colors">
+                      Clear
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- View 1: Smart Board & Teacher Workspace Image -->
+              <div id="sb-view-hardware" class="relative h-[320px] sm:h-[370px] bg-[#0c1326] flex items-center justify-center overflow-hidden p-2 sm:p-3">
+                <img src="assets/smartboard-workspace.jpg" alt="Smart Board and Teacher Workspace showing Auto-Snap geometry, interactive graphing engine, and live coordinate whiteboard UI" class="w-full h-full object-contain" />
+              </div>
+
+              <!-- View 2: Interactive Drawing Canvas -->
+              <div id="sb-view-canvas" class="hidden relative h-[320px] sm:h-[370px] bg-[#060913] cursor-crosshair touch-none overflow-hidden">
+                <canvas id="canvas-smartboard" class="absolute inset-0 w-full h-full block" aria-label="Interactive Smart Board drawing canvas"></canvas>
+                <div id="sb-hint" class="absolute bottom-3 left-4 font-mono text-[11px] text-slate-400 pointer-events-none">
+                  Draw a rough circle, rectangle, or triangle, then click Auto-Snap.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 7. HYBRID CONTENT & 14-COMPONENT ARCHITECTURE DIRECTORY               -->
+    <!-- ===================================================================== -->
+    <section id="architecture" class="py-20 lg:py-24 border-b border-slate-200 dark:border-slate-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-14 reveal">
+          <p class="font-mono text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-3">
+            05 / Content Philosophy &amp; System Architecture
+          </p>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mb-4">
+            Hybrid content integrity across 14 integrated platform systems.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-12 reveal">
+          <div class="p-7 rounded-2xl border border-indigo-500/25 bg-white dark:bg-[#0B0F1E] h-full">
+            <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 block mb-2">
+              Verified Pre-Built Academic Library
+            </span>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Human-Reviewed Core Curriculum</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Academically reviewed animations, prepared chapter stories, reusable 3D models, educational games, and virtual laboratory simulations strictly aligned with official syllabi.
+            </p>
+          </div>
+          <div class="p-7 rounded-2xl border border-cyan-500/25 bg-white dark:bg-[#0B0F1E] h-full">
+            <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-cyan-600 dark:text-cyan-400 block mb-2">
+              AI-Personalized Adaptive Layer
+            </span>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Validated Individual Assistance</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Personalized explanations, extra examples, practice questions, and gap remediation&mdash;passing academic validation before publication as official learning content across Web and Mobile apps.
+            </p>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B0F1E] reveal">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-200 dark:border-slate-800">
+            <div>
+              <h3 class="text-base font-bold text-slate-900 dark:text-white">14 Planned Platform Systems</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Filter by architectural domain</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-arch-filter="all" class="arch-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-indigo-600 text-white">All (14)</button>
+              <button type="button" data-arch-filter="learning" class="arch-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400">Learning &amp; AI</button>
+              <button type="button" data-arch-filter="engines" class="arch-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400">Interactive Engines</button>
+              <button type="button" data-arch-filter="stakeholders" class="arch-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400">Educator &amp; Governance</button>
+            </div>
+          </div>
+
+          <div id="arch-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 text-xs sm:text-sm">
+            <div data-cat="learning" class="arch-card p-3.5 rounded-xl border border-indigo-500/25 bg-indigo-50/40 dark:bg-indigo-950/20 font-medium text-slate-900 dark:text-slate-100"><span class="font-mono text-[10px] text-indigo-500 block">01</span>Student Learning Application</div>
+            <div data-cat="stakeholders" class="arch-card p-3.5 rounded-xl border border-blue-500/25 bg-blue-50/40 dark:bg-blue-950/20 font-medium text-slate-900 dark:text-slate-100"><span class="font-mono text-[10px] text-blue-500 block">02</span>Parent Dashboard</div>
+            <div data-cat="stakeholders" class="arch-card p-3.5 rounded-xl border border-blue-500/25 bg-blue-50/40 dark:bg-blue-950/20 font-medium text-slate-900 dark:text-slate-100"><span class="font-mono text-[10px] text-blue-500 block">03</span>Teacher Dashboard</div>
+            <div data-cat="stakeholders" class="arch-card p-3.5 rounded-xl border border-sky-500/25 bg-sky-50/40 dark:bg-sky-950/20 font-medium text-slate-900 dark:text-slate-100"><span class="font-mono text-[10px] text-sky-500 block">04</span>Interactive Smart Board</div>
+            <div data-cat="learning" class="arch-card p-3.5 rounded-xl border border-violet-500/25 bg-violet-50/40 dark:bg-violet-950/20 font-medium text-slate-900 dark:text-slate-100"><span class="font-mono text-[10px] text-violet-500 block">05</span>AI Learning Engine</div>
+            <div data-cat="learning" class="arch-card p-3.5 rounded-xl border border-indigo-500/25 bg-indigo-50/40 dark:bg-indigo-950/20 font-medium text-slate-900 dark:text-slate-100"><span class="font-mono text-[10px] text-indigo-500 block">06</span>Curriculum Management System</div>
+            <div data-cat="engines" class="arch-card p-3.5 rounded-xl border border-amber-500/25 bg-amber-50/40 dark:bg-amber-950/20 font-medium text-slate-900 dark:text-slate-100"><span class="font-mono text-[10px] text-amber-500 block">07</span>Animation &amp; Story Engine</div>
+            <div data-cat="engines" class="arch-card p-3.5 rounded-xl border border-orange-500/25 bg-orange-50/40 dark:bg-orange-950/20 font-medium text-slate-900 dark:text-slate-100"><span class="font-mono text-[10px] text-orange-500 block">08</span>Educational Game Engine</div>
+            <div data-cat="engines" class="arch-card p-3.5 rounded-xl border border-violet-500/25 bg-violet-50/40 dark:bg-violet-950/20 font-medium text-slate-900 dark:text-slate-100"><span class="font-mono text-[10px] text-violet-500 block">09</span>Quiz &amp; Assessment Engine</div>
+            <div data-cat="engines" class="arch-card p-3.5 rounded-xl border border-cyan-500/25 bg-cyan-50/40 dark:bg-cyan-950/20 font-medium text-slate-900 dark:text-slate-100"><span class="font-mono text-[10px] text-cyan-500 block">10</span>Interactive 3D Learning Engine</div>
+            <div data-cat="engines" class="arch-card p-3.5 rounded-xl border border-emerald-500/25 bg-emerald-50/40 dark:bg-emerald-950/20 font-medium text-slate-900 dark:text-slate-100"><span class="font-mono text-[10px] text-emerald-500 block">11</span>Virtual Laboratory Engine</div>
+            <div data-cat="learning" class="arch-card p-3.5 rounded-xl border border-indigo-500/25 bg-indigo-50/40 dark:bg-indigo-950/20 font-medium text-slate-900 dark:text-slate-100"><span class="font-mono text-[10px] text-indigo-500 block">12</span>Learning Analytics System</div>
+            <div data-cat="stakeholders" class="arch-card p-3.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 font-medium text-slate-900 dark:text-slate-100"><span class="font-mono text-[10px] text-slate-500 block">13</span>Content Management System</div>
+            <div data-cat="stakeholders" class="arch-card p-3.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 font-medium text-slate-900 dark:text-slate-100"><span class="font-mono text-[10px] text-slate-500 block">14</span>Platform Administration System</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 8. CHILD SAFETY, PRIVACY & GOVERNANCE                                 -->
+    <!-- ===================================================================== -->
+    <section id="safety" class="py-20 lg:py-24 border-b border-slate-200 dark:border-slate-800/80 bg-white dark:bg-[#090D1A]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-14 reveal">
+          <p class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-3">
+            06 / Trust, Safety &amp; Governance
+          </p>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mb-4">
+            Built from first principles for student safety and privacy.
+          </h2>
+          <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+            Designed exclusively for children and teenagers, KidzGPT enforces strict moderation, verified curriculum boundaries, and zero ad-tech exposure.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+          <div class="p-6 rounded-2xl border border-emerald-500/25 bg-[#FAFBFD] dark:bg-[#0B0F1E] h-full">
+            <div class="w-8 h-1 rounded-full bg-emerald-500 mb-4"></div>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-2">Age-Appropriate AI Guardrails</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Strictly moderated responses grounded in reviewed educational resources tailored to the learner's class.</p>
+          </div>
+          <div class="p-6 rounded-2xl border border-emerald-500/25 bg-[#FAFBFD] dark:bg-[#0B0F1E] h-full">
+            <div class="w-8 h-1 rounded-full bg-emerald-500 mb-4"></div>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-2">Parental Consent &amp; Controls</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Dedicated parental oversight, consent workflows, and transparent visibility into learning progress.</p>
+          </div>
+          <div class="p-6 rounded-2xl border border-emerald-500/25 bg-[#FAFBFD] dark:bg-[#0B0F1E] h-full">
+            <div class="w-8 h-1 rounded-full bg-emerald-500 mb-4"></div>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-2">Zero Targeted Advertising</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Students are never exposed to targeted ads, third-party ad trackers, or unrestricted adult interactions.</p>
+          </div>
+          <div class="p-6 rounded-2xl border border-emerald-500/25 bg-[#FAFBFD] dark:bg-[#0B0F1E] h-full">
+            <div class="w-8 h-1 rounded-full bg-emerald-500 mb-4"></div>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-2">Curriculum Grounding</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">All instructional modules pass academic alignment checks before publication to students.</p>
+          </div>
+          <div class="p-6 rounded-2xl border border-emerald-500/25 bg-[#FAFBFD] dark:bg-[#0B0F1E] h-full">
+            <div class="w-8 h-1 rounded-full bg-emerald-500 mb-4"></div>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-2">Educator Verification</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Verified teacher and institutional onboarding keeps classroom collaboration safe and accountable.</p>
+          </div>
+          <div class="p-6 rounded-2xl border border-emerald-500/25 bg-[#FAFBFD] dark:bg-[#0B0F1E] h-full">
+            <div class="w-8 h-1 rounded-full bg-emerald-500 mb-4"></div>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-2">Transparent Learning Analytics</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Secure student data storage paired with clear, actionable progress insights for families and schools.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 9. TRANSPARENT 3-PHASE DEVELOPMENT ROADMAP                            -->
+    <!-- ===================================================================== -->
+    <section id="roadmap" class="py-20 lg:py-24 border-b border-slate-200 dark:border-slate-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-14 reveal">
+          <p class="font-mono text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-3">
+            07 / Engineering Roadmap
+          </p>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mb-4">
+            Transparent, phased development.
+          </h2>
+          <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+            KidzGPT is actively under development. We are executing a disciplined three-phase rollout focused on academic accuracy and institutional reliability.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 reveal">
+          <div class="p-7 rounded-2xl border-2 border-indigo-500 bg-white dark:bg-[#0B0F1E] shadow-lg shadow-indigo-500/10 h-full">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-xs font-bold text-indigo-600 dark:text-indigo-400">PHASE 01</span>
+              <span class="px-2.5 py-0.5 rounded-full font-mono text-[10px] font-semibold uppercase bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">Current Prototype / MVP</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-3">Core Foundation</h3>
+            <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+              <li>&bull; Core Student Workspace &amp; Auth</li>
+              <li>&bull; Curriculum-Grounded AI Tutor</li>
+              <li>&bull; Interactive 3D &amp; Smart Board Demo</li>
+              <li>&bull; CBSE Foundational Architecture</li>
+            </ul>
+          </div>
+
+          <div class="p-7 rounded-2xl border border-cyan-500/30 bg-white dark:bg-[#0B0F1E] h-full">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-xs font-bold text-cyan-600 dark:text-cyan-400">PHASE 02</span>
+              <span class="px-2.5 py-0.5 rounded-full font-mono text-[10px] font-semibold uppercase bg-cyan-500/10 text-cyan-700 dark:text-cyan-300">Institutional Pilot</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-3">School &amp; Mobile Expansion</h3>
+            <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+              <li>&bull; Hybrid Verified Content Library</li>
+              <li>&bull; Teacher &amp; Parent Dashboards</li>
+              <li>&bull; Core 3D Virtual Laboratories</li>
+              <li>&bull; Synchronized Web + Mobile Apps</li>
+            </ul>
+          </div>
+
+          <div class="p-7 rounded-2xl border border-violet-500/30 bg-white dark:bg-[#0B0F1E] h-full">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-xs font-bold text-violet-600 dark:text-violet-400">PHASE 03</span>
+              <span class="px-2.5 py-0.5 rounded-full font-mono text-[10px] font-semibold uppercase bg-violet-500/10 text-violet-700 dark:text-violet-300">Global Ecosystem</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-3">International Scale</h3>
+            <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+              <li>&bull; Full Class 1&ndash;12 Indian &amp; Global Boards</li>
+              <li>&bull; Multi-Language Voice AI Tutoring</li>
+              <li>&bull; Collaborative Live Classrooms</li>
+              <li>&bull; AR Learning &amp; Advanced 3D Labs</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 10. FREQUENTLY ASKED QUESTIONS                                        -->
+    <!-- ===================================================================== -->
+    <section id="faq" class="py-20 lg:py-24 border-b border-slate-200 dark:border-slate-800/80 bg-white dark:bg-[#090D1A]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <div class="lg:col-span-4 reveal">
+            <p class="font-mono text-xs font-semibold uppercase tracking-wider text-cyan-600 dark:text-cyan-400 mb-3">
+              08 / Good To Know
+            </p>
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mb-4">
+              Questions, answered.
+            </h2>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+              Clear, transparent information about what KidzGPT is building and where the platform stands ahead of pilot launch.
+            </p>
+          </div>
+
+          <div class="lg:col-span-8 space-y-3 reveal">
+            <details class="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-[#FAFBFD] dark:bg-[#0B0F1E] p-5">
+              <summary class="flex items-center justify-between gap-4 cursor-pointer list-none text-sm sm:text-base font-semibold text-slate-900 dark:text-white">
+                <span>What is KidzGPT?</span>
+                <span class="font-mono text-indigo-600 dark:text-cyan-400 transition-transform duration-200 group-open:rotate-45">+</span>
+              </summary>
+              <p class="mt-3 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                KidzGPT is an AI-powered, curriculum-aware interactive learning platform in active development. It combines guided AI explanations with interactive animations, chapter stories, educational games, 3D models, virtual laboratories, and teacher smart boards.
+              </p>
+            </details>
+
+            <details class="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-[#FAFBFD] dark:bg-[#0B0F1E] p-5">
+              <summary class="flex items-center justify-between gap-4 cursor-pointer list-none text-sm sm:text-base font-semibold text-slate-900 dark:text-white">
+                <span>Can students or schools access the live platform today?</span>
+                <span class="font-mono text-indigo-600 dark:text-cyan-400 transition-transform duration-200 group-open:rotate-45">+</span>
+              </summary>
+              <p class="mt-3 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                KidzGPT is currently in pre-release development (Phase 01 MVP). The interactive previews on this page demonstrate concept capabilities. Schools, educators, and parents can register interest for upcoming institutional pilots using the Early Access form.
+              </p>
+            </details>
+
+            <details class="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-[#FAFBFD] dark:bg-[#0B0F1E] p-5">
+              <summary class="flex items-center justify-between gap-4 cursor-pointer list-none text-sm sm:text-base font-semibold text-slate-900 dark:text-white">
+                <span>Which classes and education boards are planned?</span>
+                <span class="font-mono text-indigo-600 dark:text-cyan-400 transition-transform duration-200 group-open:rotate-45">+</span>
+              </summary>
+              <p class="mt-3 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                The architecture spans Classes 1 through 12 across two pathways: Indian curricula (CBSE, ICSE/ISC, State Boards) and international systems (Cambridge International, IB, Pearson Edexcel, and US-aligned frameworks). Specific board coverage rolls out across Phases 01&ndash;03.
+              </p>
+            </details>
+
+            <details class="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-[#FAFBFD] dark:bg-[#0B0F1E] p-5">
+              <summary class="flex items-center justify-between gap-4 cursor-pointer list-none text-sm sm:text-base font-semibold text-slate-900 dark:text-white">
+                <span>How does KidzGPT keep AI responses safe for children?</span>
+                <span class="font-mono text-indigo-600 dark:text-cyan-400 transition-transform duration-200 group-open:rotate-45">+</span>
+              </summary>
+              <p class="mt-3 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                KidzGPT follows a hybrid content model: core curriculum assets are human-reviewed, and AI explanations are age-calibrated, syllabus-grounded, and moderated with zero ad tracking or open unguarded web generation.
+              </p>
+            </details>
+
+            <details class="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-[#FAFBFD] dark:bg-[#0B0F1E] p-5">
+              <summary class="flex items-center justify-between gap-4 cursor-pointer list-none text-sm sm:text-base font-semibold text-slate-900 dark:text-white">
+                <span>Is this public website the student app or teacher workspace?</span>
+                <span class="font-mono text-indigo-600 dark:text-cyan-400 transition-transform duration-200 group-open:rotate-45">+</span>
+              </summary>
+              <p class="mt-3 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                No. This is the public KidzGPT information and pilot-registration site. The Student Learning Application, Parent Dashboard, Teacher Dashboard, and Administration System are separate authenticated products.
+              </p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 11. INSTITUTIONAL PILOT & EARLY ACCESS CTA BANNER                     -->
+    <!-- ===================================================================== -->
+    <section class="py-20 sm:py-24 bg-gradient-to-br from-[#0F172A] via-[#1E1B4B] to-[#083344] text-white">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
+        <p class="font-mono text-xs font-semibold uppercase tracking-wider text-cyan-300 mb-3">
+          Early Access &amp; Institutional Pilots
+        </p>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mb-4">
+          Join us in shaping the next generation of interactive education.
+        </h2>
+        <p class="text-base text-slate-300 leading-relaxed mb-8 max-w-2xl mx-auto">
+          We invite school administrators, educators, parents, and strategic partners to register for upcoming pre-release curriculum pilots.
+        </p>
+        <button type="button" data-open-modal class="px-7 py-3.5 rounded-xl text-sm font-semibold text-slate-950 bg-white hover:bg-cyan-50 transition-colors shadow-lg">
+          Request Institutional Pilot Access
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 12. ENTERPRISE FOOTER                                                 -->
+  <!-- ===================================================================== -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-[#FAFBFD] dark:bg-[#070913] py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-slate-200 dark:border-slate-800">
+        <div>
+          <div class="flex items-center gap-3 mb-2">
+            <img src="assets/kidzgpt-logo.png" alt="KidzGPT" class="h-7 w-auto object-contain block dark:hidden" />
+            <img src="assets/kidzgpt-logo-dark.png" alt="KidzGPT" class="h-7 w-auto object-contain hidden dark:block" />
+            <span class="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/25 text-emerald-700 dark:text-emerald-300">
+              Pre-Release &middot; Active Development
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            AI-Powered Interactive Learning Technology &middot; India &amp; International Education Markets
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-6 text-xs font-medium text-slate-600 dark:text-slate-400">
+          <a href="#platform" class="hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors">Platform</a>
+          <a href="#curricula" class="hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors">Curricula</a>
+          <a href="#learning-modes" class="hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors">Modalities</a>
+          <a href="#smart-board" class="hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors">Smart Board</a>
+          <a href="#architecture" class="hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors">Architecture</a>
+          <a href="#safety" class="hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors">Safety</a>
+          <a href="#roadmap" class="hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors">Roadmap</a>
+          <a href="#faq" class="hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors">FAQ</a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p>&copy; <span id="footer-year">2026</span> KidzGPT. All rights reserved. Platform is currently under active development; specifications are subject to iteration.</p>
+        <p class="font-mono text-[11px]">PUBLIC INFORMATION SITE &middot; WEB &amp; MOBILE ECOSYSTEM</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- EARLY ACCESS PILOT MODAL                                              -->
+  <!-- ===================================================================== -->
+  <div id="early-access-modal" role="dialog" aria-modal="true" aria-labelledby="ea-modal-title" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl border border-indigo-500/30 bg-white dark:bg-[#0B0F1E] shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div>
+          <h3 id="ea-modal-title" class="text-base font-bold text-slate-900 dark:text-white">Request Institutional Pilot</h3>
+          <p class="font-mono text-[10px] text-cyan-600 dark:text-cyan-400 uppercase">Pre-Release Early Access Registration</p>
+        </div>
+        <button id="close-modal-btn" type="button" aria-label="Close modal" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <form id="early-access-form" class="p-6 space-y-4">
+        <div>
+          <label for="ea-role" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Role</label>
+          <select id="ea-role" required class="w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#070913] text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="School Administrator">School Administrator</option>
+            <option value="Teacher / Educator">Teacher / Educator</option>
+            <option value="Parent / Guardian">Parent / Guardian</option>
+            <option value="Investor / Strategic Partner">Investor / Strategic Partner</option>
+          </select>
+        </div>
+        <div>
+          <label for="ea-name" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Full Name</label>
+          <input id="ea-name" type="text" required placeholder="Enter your full name" class="w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#070913] text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div>
+          <label for="ea-email" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Email Address</label>
+          <input id="ea-email" type="email" required placeholder="name@institution.edu" class="w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#070913] text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div>
+          <label for="ea-board" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Curriculum Board</label>
+          <select id="ea-board" class="w-full px-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#070913] text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="CBSE">CBSE (India)</option>
+            <option value="ICSE / ISC">ICSE / ISC (India)</option>
+            <option value="State Education Board">Indian State Board</option>
+            <option value="Cambridge International">Cambridge International</option>
+            <option value="International Baccalaureate (IB)">International Baccalaureate (IB)</option>
+            <option value="Pearson Edexcel / US / Other">Pearson Edexcel / US / Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="ea-msg" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Message (Optional)</label>
+          <textarea id="ea-msg" rows="2" placeholder="Share class groups or institutional goals" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#070913] text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+        </div>
+        <button type="submit" class="w-full py-2.5 px-4 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-indigo-600 via-violet-600 to-cyan-600 hover:from-indigo-500 hover:via-violet-500 hover:to-cyan-500 transition-all">
+          Register for Early Access
+        </button>
+      </form>
+
+      <div id="early-access-success" class="hidden p-8 text-center space-y-3" aria-live="polite">
+        <div class="w-11 h-11 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-500 flex items-center justify-center mx-auto">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M20 6L9 17l-5-5"></path>
+          </svg>
+        </div>
+        <h4 class="text-base font-bold text-slate-900 dark:text-white">Early Access Request Recorded</h4>
+        <p id="ea-confirm-text" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed"></p>
+        <p class="font-mono text-[10px] text-slate-400">DEMO REGISTRATION &middot; PRE-RELEASE WAITLIST</p>
+        <button id="done-modal-btn" type="button" class="mt-2 px-5 py-2 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">
+          Return to Website
+        </button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
