@@ -4,20 +4,32 @@
   const html = document.documentElement;
   const header = document.getElementById('site-header');
   const themeBtn = document.getElementById('theme-toggle');
+  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
   const menuBtn = document.getElementById('menu-toggle');
   const drawer = document.getElementById('mobile-drawer');
 
-  /* Theme toggle */
+  function syncThemeUI() {
+    const isDark = html.classList.contains('dark');
+    if (themeBtn) themeBtn.setAttribute('aria-pressed', String(isDark));
+    if (themeColorMeta) themeColorMeta.setAttribute('content', isDark ? '#070913' : '#FAFBFD');
+  }
+
+  /* Theme toggle (Light mode default) */
   try {
-    const saved = localStorage.getItem('kidzgpt-remix-theme');
-    if (saved === 'light') html.classList.remove('dark');
+    const saved = localStorage.getItem('kidzgpt-color-mode');
+    if (saved === 'dark') html.classList.add('dark');
+    else html.classList.remove('dark');
   } catch (_) {}
+  syncThemeUI();
 
   if (themeBtn) {
     themeBtn.addEventListener('click', () => {
       html.classList.toggle('dark');
-      try { localStorage.setItem('kidzgpt-remix-theme', html.classList.contains('dark') ? 'dark' : 'light'); } catch (_) {}
+      try { localStorage.setItem('kidzgpt-color-mode', html.classList.contains('dark') ? 'dark' : 'light'); } catch (_) {}
+      syncThemeUI();
+      if (activeStage === '3d') draw3D(false);
       drawGrapher();
+      redrawSB();
     });
   }
 
@@ -119,13 +131,14 @@
     const r = c3d.parentElement.getBoundingClientRect();
     const w = r.width, h = r.height;
     if (!w || !h) return;
+    const isDark = html.classList.contains('dark');
     ctx3d.clearRect(0, 0, w, h);
     const cx = w / 2, cy = h / 2, bs = Math.min(w, h) * 0.31;
     if (step) { t3d += 0.015 * spd; if (!drag3d) yaw += 0.0025 * spd; }
     document.getElementById('readout-rotation').textContent = `Yaw: ${((Math.round(yaw * 180 / Math.PI) % 360) + 360) % 360}\u00B0`;
     const shells = [
-      { r: 0.62, tx: 0.32, n: 2, sp: 1.5, col: 'rgba(129,140,248,.6)' },
-      { r: 1.04, tx: -0.55, n: 4, sp: 0.9, col: 'rgba(34,211,238,.6)' }
+      { r: 0.62, tx: 0.32, n: 2, sp: 1.5, col: isDark ? 'rgba(129,140,248,.6)' : 'rgba(79,70,229,.55)' },
+      { r: 1.04, tx: -0.55, n: 4, sp: 0.9, col: isDark ? 'rgba(34,211,238,.6)' : 'rgba(8,145,178,.55)' }
     ];
     const q = [];
     shells.forEach((sh) => {
@@ -155,7 +168,7 @@
     q.sort((a, b) => b.z - a.z).forEach((it) => {
       ctx3d.beginPath();
       ctx3d.arc(it.p.x, it.p.y, (it.t === 'n' ? 8 : 5.5) * it.p.s, 0, Math.PI * 2);
-      ctx3d.fillStyle = it.t === 'n' ? it.col : '#22D3EE';
+      ctx3d.fillStyle = it.t === 'n' ? it.col : (isDark ? '#22D3EE' : '#0891B2');
       ctx3d.fill();
     });
   }
@@ -289,12 +302,14 @@
   const sbTools = document.getElementById('sb-tools');
   let sbDraw = false, sbInk = '#6366F1', sbGrid = false, strokes = [], cur = [], shapes = [];
 
+  const sbSurface = sbCanvas.parentElement;
   document.querySelectorAll('.sb-tab').forEach((b) => b.addEventListener('click', () => {
     const m = b.getAttribute('data-sb');
     document.querySelectorAll('.sb-tab').forEach((x) => x.classList.toggle('is-active', x === b));
     sbImg.classList.toggle('hidden', m !== 'hardware');
     sbCanvas.classList.toggle('hidden', m !== 'canvas');
     sbTools.classList.toggle('hidden', m !== 'canvas');
+    sbSurface.classList.toggle('is-canvas-mode', m === 'canvas');
     if (m === 'canvas') resizeSB();
   }));
   function resizeSB() {
@@ -308,9 +323,10 @@
   function redrawSB() {
     const r = sbCanvas.parentElement.getBoundingClientRect();
     const w = r.width, h = r.height;
+    const isDark = html.classList.contains('dark');
     sbCtx.clearRect(0, 0, w, h);
     if (sbGrid) {
-      sbCtx.strokeStyle = 'rgba(56,189,248,.14)'; sbCtx.lineWidth = 1;
+      sbCtx.strokeStyle = isDark ? 'rgba(56,189,248,.14)' : 'rgba(15,23,42,.10)'; sbCtx.lineWidth = 1;
       for (let x = 0; x < w; x += 30) { sbCtx.beginPath(); sbCtx.moveTo(x, 0); sbCtx.lineTo(x, h); sbCtx.stroke(); }
       for (let y = 0; y < h; y += 30) { sbCtx.beginPath(); sbCtx.moveTo(0, y); sbCtx.lineTo(w, y); sbCtx.stroke(); }
     }

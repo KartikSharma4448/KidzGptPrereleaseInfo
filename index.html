@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#070913" />
+  <meta name="theme-color" content="#FAFBFD" />
   <title>KidzGPT — Learning beyond the page</title>
   <meta name="description" content="Explore the vision behind KidzGPT, an AI-powered interactive learning platform in pre-release development for students, families, schools and teachers." />
   <meta property="og:title" content="KidzGPT — Learning beyond the page" />
@@ -40,7 +40,7 @@
       </nav>
 
       <div class="header-actions">
-        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle Light and Dark Mode" aria-pressed="true">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle Light and Dark Mode" aria-pressed="false">
           <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
@@ -235,8 +235,8 @@
               <p>Transform textbook lessons into scene-based narratives with characters and checkpoints.</p>
             </div>
             <div class="widget-box">
-              <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:#FDBA74;margin-bottom:6px;"><span>SCENE 02 / 04</span><span>CHECKPOINT ACTIVE</span></div>
-              <div style="height:6px;border-radius:999px;background:#1E293B;overflow:hidden;"><div style="width:50%;height:100%;background:linear-gradient(90deg,#F97316,#FBBF24);"></div></div>
+              <div class="widget-row-top"><span class="widget-accent-orange">SCENE 02 / 04</span><span class="widget-accent-orange">CHECKPOINT ACTIVE</span></div>
+              <div class="progress-track"><div class="progress-fill"></div></div>
             </div>
           </article>
 
@@ -246,9 +246,9 @@
               <h3>Concept-Driven Missions</h3>
               <p>Purposeful math, science, and logic challenges with XP tied strictly to comprehension.</p>
             </div>
-            <div class="widget-box" style="display:flex;justify-content:space-between;align-items:center;">
-              <span style="font-size:12px;color:#E2E8F0;font-weight:600;">Fraction Balance &middot; Lvl 4</span>
-              <span style="font-family:var(--mono);font-size:12px;font-weight:700;color:#FBBF24;">+120 XP</span>
+            <div class="widget-box widget-row-split">
+              <span class="widget-title">Fraction Balance &middot; Lvl 4</span>
+              <span class="widget-accent-amber">+120 XP</span>
             </div>
           </article>
 
@@ -258,7 +258,7 @@
               <h3>Spatial &amp; Layer Exploration</h3>
               <p>Full 360&deg; rotation and layer isolation for anatomy, molecules, and geometry.</p>
             </div>
-            <div class="widget-box" style="display:flex;flex-wrap:wrap;gap:6px;font-family:var(--mono);font-size:10px;color:#67E8F9;">
+            <div class="widget-box widget-accent-cyan" style="display:flex;flex-wrap:wrap;gap:6px;">
               <span>Anatomy</span> &middot; <span>Solar System</span> &middot; <span>Molecules</span>
             </div>
           </article>
@@ -270,9 +270,9 @@
               <p>Adjust experiment variables digitally—clearly distinguished from physical school labs.</p>
             </div>
             <div class="widget-box">
-              <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;margin-bottom:6px;">
-                <span style="color:#94A3B8;">SIMULATED pH METER</span>
-                <span id="ph-readout" style="color:#34D399;font-weight:700;">pH 7.0 &middot; Neutral</span>
+              <div class="widget-row-top">
+                <span class="widget-label">SIMULATED pH METER</span>
+                <span id="ph-readout" class="widget-accent-emerald">pH 7.0 &middot; Neutral</span>
               </div>
               <input id="ph-slider" type="range" min="1" max="14" step="0.5" value="7" style="width:100%;" />
             </div>
@@ -285,11 +285,11 @@
               <p>Difficulty-calibrated diagnostics detect gaps and recommend targeted revision.</p>
             </div>
             <div class="widget-box">
-              <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;margin-bottom:6px;">
-                <span style="color:#94A3B8;">DIAGNOSTIC RIGOR</span>
-                <span style="color:#A5B4FC;">ADAPTIVE TIER 3</span>
+              <div class="widget-row-top">
+                <span class="widget-label">DIAGNOSTIC RIGOR</span>
+                <span class="widget-accent-indigo">ADAPTIVE TIER 3</span>
               </div>
-              <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;"><span style="height:5px;border-radius:3px;background:#6366F1;"></span><span style="height:5px;border-radius:3px;background:#6366F1;"></span><span style="height:5px;border-radius:3px;background:#A855F7;"></span><span style="height:5px;border-radius:3px;background:#1E293B;"></span></div>
+              <div class="tier-grid"><span class="tier-bar is-on-1"></span><span class="tier-bar is-on-1"></span><span class="tier-bar is-on-2"></span><span class="tier-bar"></span></div>
             </div>
           </article>
         </div>
@@ -519,7 +519,7 @@
           <div>
             <div class="section-label"><b>08</b> WHERE WE ARE</div>
             <h2 class="display-h2">Transparent,<br><em>phased rollout.</em></h2>
-            <p style="color:#94A3B8;font-size:15px;max-width:460px;">KidzGPT is actively under development across Phase 01 MVP, Phase 02 Institutional Pilots, and Phase 03 Global Ecosystem scale.</p>
+            <p class="dev-lead">KidzGPT is actively under development across Phase 01 MVP, Phase 02 Institutional Pilots, and Phase 03 Global Ecosystem scale.</p>
           </div>
           <div class="dev-list">
             <div class="dev-row"><div><span>01</span>Core Student Workspace &amp; AI Tutor</div><b>PHASE 01 MVP</b></div>
@@ -531,7 +531,7 @@
 
         <div class="arch-card-wrap">
           <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
-            <strong style="font-size:16px;color:#F8FAFC;">14 Integrated Platform Systems</strong>
+            <strong class="arch-head-title">14 Integrated Platform Systems</strong>
             <div style="display:flex;flex-wrap:wrap;gap:6px;">
               <button type="button" data-arch="all" class="mini-btn arch-btn is-active">All (14)</button>
               <button type="button" data-arch="learning" class="mini-btn arch-btn">Learning &amp; AI</button>
@@ -577,8 +577,8 @@
     <!-- 10 FINAL CTA -->
     <section class="final-cta" id="explore">
       <div class="wrap">
-        <div class="section-label" style="color:#67E8F9;"><b>10</b> EARLY ACCESS PILOTS</div>
-        <h2 class="display-h2" style="color:#fff;">Learning has more<br>than <em>one way in.</em></h2>
+        <div class="section-label"><b>10</b> EARLY ACCESS PILOTS</div>
+        <h2 class="display-h2">Learning has more<br>than <em>one way in.</em></h2>
         <p>Join school administrators, teachers, and parents registering for KidzGPT&rsquo;s pre-release curriculum pilots.</p>
         <button type="button" data-open-modal class="btn-primary" style="padding:14px 26px;font-size:14px;">Request Institutional Pilot Access &rarr;</button>
       </div>
